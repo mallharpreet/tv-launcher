@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">TV Launcher</string>
+    <string name="connection_title">Cannot reach the Mac server</string>
+    <string name="retry">Retry</string>
+    <string name="save_url">Save and retry</string>
+    <string name="server_url_hint">http://192.168.x.x:8787</string>
+</resources>

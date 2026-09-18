@@ -1,0 +1,30 @@
+---
+description: Google TV WebView shell packaging and boundaries
+globs: android/**
+alwaysApply: false
+---
+
+# Android TV shell rules
+
+The APK is a thin Google TV shell. It must not scan files or draw the library.
+
+- Declare `LEANBACK_LAUNCHER`, `android.software.leanback`, and `touchscreen` not required.
+- Provide a 320x180 banner and a launcher icon.
+- Landscape only. Keep the screen on during playback.
+- Use WebView only. Never open an external browser.
+- Allow cleartext HTTP to the LAN server. Show the server URL on connection errors.
+
+```kotlin
+// BAD
+webView.webViewClient = object : WebViewClient() {
+    override fun shouldOverrideUrlLoading(view: WebView, url: String): Boolean {
+        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        return true
+    }
+}
+
+// GOOD
+webView.webViewClient = ServerWebViewClient(this)
+```
+
+Server URL comes from settings / `BuildConfig`, not from hardcoded media paths.

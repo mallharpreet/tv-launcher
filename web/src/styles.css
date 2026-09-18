@@ -1,0 +1,119 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b0d12;
+  --card: #161b26;
+  --text: #f3efe6;
+  --muted: #b7b1a4;
+  --focus: #f5c15c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.library-page,
+.player-page {
+  min-height: 100vh;
+  padding: 27px 48px 48px;
+}
+
+.library-header h1 {
+  margin: 0;
+  font-size: 56px;
+  letter-spacing: 0.04em;
+}
+
+.library-header p,
+.row-label,
+.empty-state {
+  color: var(--muted);
+}
+
+.row-label {
+  margin: 48px 0 20px;
+  font-size: 28px;
+  font-weight: normal;
+}
+
+.poster-row {
+  display: flex;
+  gap: 28px;
+  overflow-x: auto;
+  padding: 24px 8px 40px;
+}
+
+.poster-card {
+  flex: 0 0 280px;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--text);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.poster-card:focus {
+  outline: none;
+  border-color: var(--focus);
+  transform: scale(1.08);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.poster-image {
+  display: block;
+  width: 100%;
+  height: 158px;
+  object-fit: cover;
+  background: #11141c;
+}
+
+.poster-title {
+  display: block;
+  padding: 16px 18px 20px;
+  font-size: 22px;
+  text-align: left;
+}
+
+.empty-state {
+  font-size: 28px;
+}
+
+.player-page {
+  position: relative;
+  padding: 0;
+}
+
+.player-video {
+  width: 100vw;
+  height: 100vh;
+  background: black;
+}
+
+.close-player {
+  position: absolute;
+  top: 27px;
+  left: 48px;
+  padding: 12px 24px;
+  border: 2px solid var(--focus);
+  border-radius: 999px;
+  background: rgba(11, 13, 18, 0.8);
+  color: var(--text);
+  font-size: 22px;
+}
+
+.close-player:focus {
+  outline: none;
+  background: var(--focus);
+  color: #111;
+}

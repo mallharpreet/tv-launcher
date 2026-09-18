@@ -1,0 +1,30 @@
+---
+description: Core architecture, coding standards, and secrets rules for the TV launcher
+alwaysApply: true
+---
+
+# Architecture and coding standards
+
+This repo has three layers. Do not mix them.
+
+- `server/` owns files, JSON APIs, and streaming. It must not mention TVs, D-pads, or Android.
+- `web/` owns the 10-foot UI. It talks only to `apiClient`. It must not read disk paths.
+- `android/` owns the WebView shell and TV packaging. It must not scan media or layout the library.
+
+A new device later gets a new shell. The server stays.
+
+```ts
+// BAD: inline handler and mixed layers
+app.get('/api/library', async (req, reply) => {
+  reply.send(scanForTvRemote(req));
+});
+
+// GOOD: named handler, server stays device-agnostic
+app.get('/api/library', sendLibrary);
+```
+
+Always:
+
+- Named functions only. No inline or anonymous handlers.
+- One job per file. Easy, readable code.
+- Never commit `.env`, TV IPs, keystores, APKs, or files in `media/` except `.gitkeep`.

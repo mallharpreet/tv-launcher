@@ -1,0 +1,25 @@
+---
+description: 10-foot TV web UI rules for D-pad and API access
+globs: web/**
+alwaysApply: false
+---
+
+# Web TV UI rules
+
+This UI is watched from a sofa. Design for a D-pad, not a mouse.
+
+- Landscape layout. Large type. High contrast.
+- Keep controls inside ~5% overscan (about 48px sides, 27px top/bottom).
+- Use real `button` elements. Do not make clickable `div`s.
+- Visible focus ring. No swipe-only navigation.
+- All network calls go through `apiClient`. No `fetch` in views.
+
+```ts
+// BAD
+card.onclick = () => fetch('/api/library');
+
+// GOOD
+card.addEventListener('click', openFocusedItem);
+```
+
+HTML5 video is v1 playback. Keep Back/Escape returning from the player to the row.

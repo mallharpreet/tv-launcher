@@ -1,0 +1,27 @@
+---
+description: Fastify media-server rules for LAN streaming
+globs: server/**/*.ts
+alwaysApply: false
+---
+
+# Server rules
+
+Keep the API device-agnostic. Do not branch on TV vs phone vs browser.
+
+- Named route handlers. Call `libraryService` and `streamService`.
+- Stream video with `Accept-Ranges` and HTTP `206` for seek.
+- Resolve real paths and reject anything outside `MEDIA_ROOT`.
+- Bind `0.0.0.0` only for trusted home LAN. Do not add WAN access or open auth holes.
+- Log failures. Never swallow errors with empty `catch`.
+
+```ts
+// BAD
+app.get('/api/media/:id/stream', async (req, reply) => {
+  reply.send(fs.readFileSync(req.params.id));
+});
+
+// GOOD
+app.get('/api/media/:id/stream', sendMediaStream);
+```
+
+Serve the web UI from the same origin as `/api`. Default `MEDIA_ROOT` is the repo `media/` folder.
