@@ -1,10 +1,10 @@
 :root {
   color-scheme: dark;
-  --bg: #0b0d12;
-  --card: #161b26;
-  --text: #f3efe6;
-  --muted: #b7b1a4;
-  --focus: #f5c15c;
+  --bg: #07080c;
+  --card: #141821;
+  --text: #f4efe6;
+  --muted: #b8b1a3;
+  --focus: #e8c572;
 }
 
 * {
@@ -16,7 +16,9 @@ body,
 #app {
   margin: 0;
   min-height: 100%;
-  background: var(--bg);
+  background:
+    radial-gradient(1200px 600px at 80% -10%, #24324a 0%, transparent 55%),
+    linear-gradient(180deg, #10141c 0%, var(--bg) 42%);
   color: var(--text);
   font-family: Georgia, "Times New Roman", serif;
 }
@@ -24,23 +26,79 @@ body,
 .library-page,
 .player-page {
   min-height: 100vh;
-  padding: 27px 48px 48px;
+  padding: 32px 56px 56px;
+}
+
+.library-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
 }
 
 .library-header h1 {
   margin: 0;
-  font-size: 56px;
-  letter-spacing: 0.04em;
+  font-size: 64px;
+  letter-spacing: 0.03em;
 }
 
 .library-header p,
 .row-label,
-.empty-state {
+.empty-state,
+.weather-meta,
+.clock {
   color: var(--muted);
 }
 
+.header-chrome {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.chrome-row {
+  display: flex;
+  gap: 16px;
+}
+
+.weather-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.weather-temp {
+  font-size: 52px;
+  line-height: 1;
+}
+
+.weather-meta,
+.clock {
+  font-size: 22px;
+}
+
+.chrome-button {
+  padding: 12px 22px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-size: 22px;
+}
+
+.chrome-button:focus {
+  outline: none;
+  border-color: var(--focus);
+  background: var(--focus);
+  color: #16120a;
+}
+
+.shelf {
+  margin-top: 36px;
+}
+
 .row-label {
-  margin: 48px 0 20px;
+  margin: 0 0 16px;
   font-size: 28px;
   font-weight: normal;
 }
@@ -49,7 +107,7 @@ body,
   display: flex;
   gap: 28px;
   overflow-x: auto;
-  padding: 24px 8px 40px;
+  padding: 20px 8px 36px;
 }
 
 .poster-card {
@@ -61,13 +119,14 @@ body,
   color: var(--text);
   overflow: hidden;
   cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
 .poster-card:focus {
   outline: none;
   border-color: var(--focus);
   transform: scale(1.08);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
 }
 
 .poster-image {
@@ -75,7 +134,7 @@ body,
   width: 100%;
   height: 158px;
   object-fit: cover;
-  background: #11141c;
+  background: #10141c;
 }
 
 .poster-title {
@@ -86,12 +145,13 @@ body,
 }
 
 .empty-state {
-  font-size: 28px;
+  font-size: 24px;
 }
 
 .player-page {
   position: relative;
   padding: 0;
+  background: #000;
 }
 
 .player-video {
@@ -116,4 +176,44 @@ body,
   outline: none;
   background: var(--focus);
   color: #111;
+}
+
+.settings-page .setting-label {
+  margin: 28px 0 8px;
+  font-size: 22px;
+  color: var(--muted);
+}
+
+.settings-page .setting-link,
+.settings-page .setting-value {
+  margin: 0;
+  font-size: 28px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.settings-page .setting-link:focus {
+  outline: none;
+  color: var(--focus);
+}
+
+.setting-input {
+  display: block;
+  width: min(720px, 100%);
+  padding: 16px 18px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-size: 24px;
+}
+
+.setting-input:focus {
+  outline: none;
+  border-color: var(--focus);
+}
+
+.settings-notice {
+  color: var(--focus);
+  font-size: 24px;
 }

@@ -20,6 +20,8 @@ npm run dev
 
 Open [http://127.0.0.1:8787](http://127.0.0.1:8787) on this Mac. The terminal prints a `TV URL` such as `http://192.168.x.x:8787` for the TCL.
 
+The server page is [http://127.0.0.1:8787/#settings](http://127.0.0.1:8787/#settings). Use it to copy the TV update URL and to save a Real-Debrid token and weather city. Those values stay in `server/.env` on this Mac and are not committed.
+
 Put `.mp4` files in `media/` and refresh. HTML5 playback works best with H.264 mp4. mkv may fail until we add ExoPlayer.
 
 ## Android TV app

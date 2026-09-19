@@ -55,6 +55,7 @@ export function createMediaItem(mediaRoot: string, absolutePath: string): MediaI
 
   return {
     id,
+    source: 'local',
     type: 'video',
     title: titleFromFileName(path.basename(absolutePath)),
     fileName: path.basename(absolutePath),

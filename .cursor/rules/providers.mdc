@@ -1,0 +1,22 @@
+---
+description: Optional media connectors stay isolated from the core library
+globs: server/src/providers/**
+alwaysApply: false
+---
+
+# Media providers
+
+Local files are the long-term library. Extra sources live in `server/src/providers/` so they can be deleted later.
+
+- `localProvider` reads `MEDIA_ROOT`. Do not remove this.
+- `debridProvider` is temporary. It may only list files already on the Real-Debrid account. Do not add torrent search, magnets, or indexer scraping.
+- The home API builds rows from providers. The web UI must not import a provider.
+- Tokens stay in `.env`. Never commit `REAL_DEBRID_TOKEN`.
+
+```ts
+// BAD
+app.get('/api/search', searchPirateBay);
+
+// GOOD
+rows.push({ id: 'debrid', title: 'Debrid', items: await listDebridItems(token) });
+```

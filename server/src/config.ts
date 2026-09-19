@@ -1,6 +1,7 @@
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadEnvFile } from './loadEnv.js';
 
 export type AppConfig = {
   mediaRoot: string;
@@ -8,6 +9,8 @@ export type AppConfig = {
   host: string;
   webDistDir: string;
   repoRoot: string;
+  debridToken: string;
+  weatherCity: string;
 };
 
 const currentFilePath = fileURLToPath(import.meta.url);
@@ -30,6 +33,8 @@ function readPort(): number {
 }
 
 export function loadConfig(): AppConfig {
+  loadEnvFile();
+
   const mediaRoot = process.env.MEDIA_ROOT
     ? path.resolve(process.env.MEDIA_ROOT)
     : path.join(repoRoot, 'media');
@@ -40,6 +45,8 @@ export function loadConfig(): AppConfig {
     host: process.env.HOST || '0.0.0.0',
     webDistDir: path.join(repoRoot, 'web', 'dist'),
     repoRoot,
+    debridToken: process.env.REAL_DEBRID_TOKEN || '',
+    weatherCity: process.env.WEATHER_CITY || '',
   };
 }
 
