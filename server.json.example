@@ -1,0 +1,4 @@
+{
+  "url": "http://YOUR-JELLYFIN-HOST:8096",
+  "token": "YOUR-API-TOKEN"
+}

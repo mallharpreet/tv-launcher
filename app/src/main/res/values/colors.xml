@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF141414</color>
+    <color name="play_red">#FFE50914</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="muted">#B3FFFFFF</color>
+    <color name="focus">#FFFFFFFF</color>
+</resources>
